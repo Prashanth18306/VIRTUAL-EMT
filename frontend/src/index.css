@@ -1,0 +1,36 @@
+@import "dockview-react/dist/styles/dockview.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dv-background-color: #f3f4f6;
+  --dv-paneview-header-border-color: #c5cbd6;
+  --dv-tabs-and-actions-container-background-color: #e2e6ed;
+  --dv-activegroup-visiblepanel-tab-background-color: #ffffff;
+  --dv-activegroup-hiddenpanel-tab-background-color: #e2e6ed;
+  --dv-inactivegroup-visiblepanel-tab-background-color: #eef1f5;
+  --dv-inactivegroup-hiddenpanel-tab-background-color: #e2e6ed;
+  --dv-tab-divider-color: #c5cbd6;
+  --dv-activegroup-visiblepanel-tab-color: #111827;
+  --dv-activegroup-hiddenpanel-tab-color: #4b5563;
+  --dv-separator-border: #b8c0cc;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  font-family: "Segoe UI", Inter, system-ui, sans-serif;
+}
+
+.dockview-theme-light {
+  --dv-group-view-background-color: #ffffff;
+  --dv-tabs-and-actions-container-height: 26px;
+  --dv-tabs-and-actions-container-font-size: 11px;
+}
