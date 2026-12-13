@@ -13,11 +13,27 @@ import {
 import { useSimulationStore } from "../store/simulationStore";
 import type { TreeSelection } from "../types/simulation";
 
+const DEFAULT_12_PROBE_NAMES = [
+  "LH HOOD",
+  "LH FENDER",
+  "LH FRONT DOOR",
+  "LH REAR DOOR",
+  "LH Q/P",
+  "LH T/G",
+  "RH T/G",
+  "RH Q/P",
+  "RH REAR DOOR",
+  "RH FR DOOR",
+  "RH FENDER",
+  "RH HOOD",
+];
+
 export const TreeExplorer: React.FC = () => {
   const { biwMeta, material, oven, selection, setSelection } = useSimulationStore();
   const [expanded, setExpanded] = useState<Record<string, boolean>>({
     geometry: true,
     continua: true,
+    solvers: true,
     zones: true,
     probes: true,
   });
@@ -81,18 +97,38 @@ export const TreeExplorer: React.FC = () => {
         {expanded.continua && (
           <div className="pl-5 space-y-0.5">
             <div
+              className={rowClass(isSelected({ kind: "material" }))}
+              onClick={() => setSelection({ kind: "material" })}
+            >
+              <Layers className="w-3.5 h-3.5 text-[#64748b]" />
+              <span>Material: {material.toUpperCase()}</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Solvers */}
+      <div className="mt-1">
+        <div
+          className="flex items-center gap-1 py-0.5 cursor-pointer font-medium text-[#374151]"
+          onClick={() => toggle("solvers")}
+        >
+          {expanded.solvers ? (
+            <ChevronDown className="w-3.5 h-3.5" />
+          ) : (
+            <ChevronRight className="w-3.5 h-3.5" />
+          )}
+          <Folder className="w-3.5 h-3.5 text-[#eab308]" />
+          <span>Solvers</span>
+        </div>
+        {expanded.solvers && (
+          <div className="pl-5 space-y-0.5">
+            <div
               className={rowClass(isSelected({ kind: "continua_physics" }))}
               onClick={() => setSelection({ kind: "continua_physics" })}
             >
               <Flame className="w-3.5 h-3.5 text-[#ea580c]" />
               <span>Transient CHT Physics</span>
-            </div>
-            <div
-              className={`${rowClass(isSelected({ kind: "material" }))} pl-4`}
-              onClick={() => setSelection({ kind: "material" })}
-            >
-              <Layers className="w-3.5 h-3.5 text-[#64748b]" />
-              <span>Material: {material.toUpperCase()}</span>
             </div>
           </div>
         )}
@@ -150,21 +186,27 @@ export const TreeExplorer: React.FC = () => {
         </div>
         {expanded.probes && (
           <div className="pl-5 space-y-0.5">
-            {(biwMeta?.probes ?? []).map((p) => (
-              <div
-                key={p.id}
-                className={rowClass(isSelected({ kind: "probe", probeId: p.id }))}
-                onClick={() => setSelection({ kind: "probe", probeId: p.id })}
-              >
-                <Thermometer className="w-3.5 h-3.5 text-[#dc2626]" />
-                <span>{p.name}</span>
-              </div>
-            ))}
-            {!biwMeta && (
-              <div className="text-[10px] text-[#6b7280] pl-2 py-1">
-                12 LH/RH probes auto-map on STL load
-              </div>
-            )}
+            {biwMeta
+              ? biwMeta.probes.map((p) => (
+                  <div
+                    key={p.id}
+                    className={rowClass(isSelected({ kind: "probe", probeId: p.id }))}
+                    onClick={() => setSelection({ kind: "probe", probeId: p.id })}
+                  >
+                    <Thermometer className="w-3.5 h-3.5 text-[#dc2626]" />
+                    <span>{p.name}</span>
+                  </div>
+                ))
+              : DEFAULT_12_PROBE_NAMES.map((name) => (
+                  <div
+                    key={name}
+                    className="flex items-center gap-1.5 px-2 py-1 text-[11px] text-[#9ca3af]"
+                    title="Import STL or load Sample BIW to pin coordinates"
+                  >
+                    <Thermometer className="w-3.5 h-3.5 text-[#cbd5e1]" />
+                    <span>{name}</span>
+                  </div>
+                ))}
           </div>
         )}
       </div>

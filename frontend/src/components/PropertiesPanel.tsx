@@ -28,6 +28,9 @@ export const PropertiesPanel: React.FC = () => {
     material,
     outerGaugeMm,
     structuralGaugeMm,
+    dtS,
+    cgRtol,
+    cgMaxIter,
     cureWindow,
     biwMeta,
     updateZone,
@@ -36,6 +39,9 @@ export const PropertiesPanel: React.FC = () => {
     setMaterial,
     setOuterGaugeMm,
     setStructuralGaugeMm,
+    setDtS,
+    setCgRtol,
+    setCgMaxIter,
     setCureWindow,
   } = useSimulationStore();
 
@@ -285,6 +291,65 @@ export const PropertiesPanel: React.FC = () => {
               </PropRow>
               <PropRow label="Shielding Factor (ψ)">
                 <span className="font-mono px-1.5">{selectedProbe.shielding_factor}</span>
+              </PropRow>
+            </tbody>
+          </table>
+        </>
+      )}
+
+      {/* Implicit Unsteady Solver Controls */}
+      {selection.kind === "solver_unsteady" && (
+        <>
+          <div className="bg-[#e0f2fe] px-2 py-1 font-semibold text-[#0c4a6e] border-y border-[#7dd3fc]">
+            Implicit Unsteady — Time Step
+          </div>
+          <table className="w-full border-collapse">
+            <tbody>
+              <PropRow label="Time Step Δt (s)">
+                <input
+                  type="number"
+                  step="0.2"
+                  min="0.2"
+                  max="5.0"
+                  value={dtS}
+                  onChange={(e) => setDtS(Number(e.target.value))}
+                  className={inputClass}
+                />
+              </PropRow>
+            </tbody>
+          </table>
+        </>
+      )}
+
+      {/* Sparse PCG Linear Solver Controls */}
+      {selection.kind === "solver_pcg" && (
+        <>
+          <div className="bg-[#ccfbf1] px-2 py-1 font-semibold text-[#134e4a] border-y border-[#5eead4]">
+            Sparse PCG — Linear Solver
+          </div>
+          <table className="w-full border-collapse">
+            <tbody>
+              <PropRow label="CG Tolerance (rtol)">
+                <input
+                  type="number"
+                  step="0.00001"
+                  min="0.0000001"
+                  max="0.01"
+                  value={cgRtol}
+                  onChange={(e) => setCgRtol(Number(e.target.value))}
+                  className={inputClass}
+                />
+              </PropRow>
+              <PropRow label="CG Max Iterations">
+                <input
+                  type="number"
+                  step="5"
+                  min="5"
+                  max="500"
+                  value={cgMaxIter}
+                  onChange={(e) => setCgMaxIter(Number(e.target.value))}
+                  className={inputClass}
+                />
               </PropRow>
             </tbody>
           </table>

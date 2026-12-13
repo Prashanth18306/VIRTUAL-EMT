@@ -44,6 +44,8 @@ def run_simulation_sync(req: SimulationRequest) -> SimulationSummary:
         conveyor_speed_m_min=req.conveyor_speed_m_min,
         initial_temp_c=req.initial_biw_temp_c,
         dt_s=req.dt_s,
+        cg_rtol=req.cg_rtol,
+        cg_maxiter=req.cg_maxiter,
         stop_flag=lambda: workspace.stop_requested,
     )
 
@@ -149,6 +151,8 @@ async def websocket_run_simulation(ws: WebSocket) -> None:
                 conveyor_speed_m_min=req.conveyor_speed_m_min,
                 initial_temp_c=req.initial_biw_temp_c,
                 dt_s=req.dt_s,
+                cg_rtol=req.cg_rtol,
+                cg_maxiter=req.cg_maxiter,
                 frame_stride=10,
                 on_step=on_step,
                 stop_flag=lambda: workspace.stop_requested,

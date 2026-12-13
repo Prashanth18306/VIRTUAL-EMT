@@ -7,7 +7,7 @@ from typing import Callable, Optional
 
 import numpy as np
 import scipy.sparse as sp
-from scipy.sparse.linalg import LinearOperator, cg
+from scipy.sparse.linalg import cg
 
 from app.geometry.stl_loader import BiwMeshData
 from app.solver.oven_zones import compile_oven_zones, sample_zone_fields_for_nodes
@@ -58,6 +58,8 @@ def solve_transient_cht(
     conveyor_speed_m_min: float,
     initial_temp_c: float = 28.0,
     dt_s: float = 1.0,
+    cg_rtol: float = 1e-5,
+    cg_maxiter: int = 40,
     frame_stride: int = 5,
     on_step: Optional[Callable[[int, float, float, float, np.ndarray | None], None]] = None,
     stop_flag: Optional[Callable[[], bool]] = None,
@@ -140,9 +142,9 @@ def solve_transient_cht(
 
         # Jacobi preconditioner for fast CG convergence on SPD diagonally dominant system
         inv_diag = 1.0 / np.maximum(a_mat.diagonal(), 1e-12)
-        precond = LinearOperator((n_v, n_v), matvec=lambda v: inv_diag * v)
+        precond = sp.diags(inv_diag, format="csr")
 
-        temp_next, _ = cg(a_mat, rhs, x0=temp_c, rtol=1e-5, maxiter=40, M=precond)
+        temp_next, _ = cg(a_mat, rhs, x0=temp_c, rtol=cg_rtol, maxiter=cg_maxiter, M=precond)
 
         max_delta = float(np.max(np.abs(temp_next - temp_c)))
         rel_res = max_delta / max(float(np.max(np.abs(temp_next))), 1.0)

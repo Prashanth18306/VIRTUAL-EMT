@@ -4,6 +4,8 @@ export type TreeSelection =
   | { kind: "geometry_biw" }
   | { kind: "continua_physics" }
   | { kind: "material" }
+  | { kind: "solver_unsteady" }
+  | { kind: "solver_pcg" }
   | { kind: "oven_zone"; zoneId: string }
   | { kind: "probes_group" }
   | { kind: "probe"; probeId: string }

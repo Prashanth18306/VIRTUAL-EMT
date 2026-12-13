@@ -95,6 +95,8 @@ interface SimulationStore {
   outerGaugeMm: number;
   structuralGaugeMm: number;
   dtS: number;
+  cgRtol: number;
+  cgMaxIter: number;
   oven: OvenSpec;
   cureWindow: CureWindowConfig;
 
@@ -115,6 +117,9 @@ interface SimulationStore {
   setMaterial: (val: MaterialType) => void;
   setOuterGaugeMm: (val: number) => void;
   setStructuralGaugeMm: (val: number) => void;
+  setDtS: (val: number) => void;
+  setCgRtol: (val: number) => void;
+  setCgMaxIter: (val: number) => void;
   setCureWindow: (patch: Partial<CureWindowConfig>) => void;
   updateProbe: (probe: VirtualProbe) => void;
   toggleMeshEdges: () => void;
@@ -147,6 +152,8 @@ export const useSimulationStore = create<SimulationStore>((set) => ({
   outerGaugeMm: 0.8,
   structuralGaugeMm: 2.0,
   dtS: 1.0,
+  cgRtol: 1e-5,
+  cgMaxIter: 40,
   oven: DEFAULT_OVEN,
   cureWindow: {
     t1_min: 20.0,
@@ -199,6 +206,9 @@ export const useSimulationStore = create<SimulationStore>((set) => ({
   setMaterial: (material) => set({ material }),
   setOuterGaugeMm: (outerGaugeMm) => set({ outerGaugeMm }),
   setStructuralGaugeMm: (structuralGaugeMm) => set({ structuralGaugeMm }),
+  setDtS: (dtS) => set({ dtS }),
+  setCgRtol: (cgRtol) => set({ cgRtol }),
+  setCgMaxIter: (cgMaxIter) => set({ cgMaxIter }),
   setCureWindow: (patch) => set((s) => ({ cureWindow: { ...s.cureWindow, ...patch } })),
 
   updateProbe: (probe) =>

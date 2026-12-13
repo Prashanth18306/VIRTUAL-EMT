@@ -1,10 +1,13 @@
 import type { BiwGeometryMeta, MaterialType, VirtualProbe } from "../types/simulation";
 
+const API_BASE =
+  window.location.port === "5173" ? "http://127.0.0.1:8000" : "";
+
 export async function fetchBiwBuffers(): Promise<{
   positions: Float32Array;
   indices: Uint32Array;
 }> {
-  const res = await fetch("/api/geometry/biw-buffers");
+  const res = await fetch(`${API_BASE}/api/geometry/biw-buffers`);
   if (!res.ok) throw new Error("Failed to fetch BIW geometry buffers");
   const buf = await res.arrayBuffer();
   const header = new Uint32Array(buf, 0, 2);
@@ -30,7 +33,7 @@ export async function uploadBiwStl(
     outer_gauge_mm: String(outerGaugeMm),
     structural_gauge_mm: String(structuralGaugeMm),
   });
-  const res = await fetch(`/api/geometry/upload-biw?${qs.toString()}`, {
+  const res = await fetch(`${API_BASE}/api/geometry/upload-biw?${qs.toString()}`, {
     method: "POST",
     body: form,
   });
@@ -52,7 +55,7 @@ export async function loadSampleBiw(
     outer_gauge_mm: String(outerGaugeMm),
     structural_gauge_mm: String(structuralGaugeMm),
   });
-  const res = await fetch(`/api/geometry/load-sample-biw?${qs.toString()}`, {
+  const res = await fetch(`${API_BASE}/api/geometry/load-sample-biw?${qs.toString()}`, {
     method: "POST",
   });
   if (!res.ok) throw new Error("Failed to load sample BIW");
@@ -63,7 +66,7 @@ export async function moveVirtualProbe(
   probeId: string,
   positionM: [number, number, number]
 ): Promise<VirtualProbe> {
-  const res = await fetch("/api/geometry/probes/move", {
+  const res = await fetch(`${API_BASE}/api/geometry/probes/move`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ probe_id: probeId, position_m: positionM }),
@@ -76,7 +79,7 @@ export async function rotateBiw(
   axis: "x" | "y" | "z",
   angleDeg: number = 90
 ): Promise<BiwGeometryMeta> {
-  const res = await fetch("/api/geometry/rotate", {
+  const res = await fetch(`${API_BASE}/api/geometry/rotate`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ axis, angle_deg: angleDeg }),
@@ -86,10 +89,13 @@ export async function rotateBiw(
 }
 
 export async function stopSimulation(): Promise<void> {
-  await fetch("/api/simulation/stop", { method: "POST" });
+  await fetch(`${API_BASE}/api/simulation/stop`, { method: "POST" });
 }
 
 export function getWsUrl(path: string): string {
+  if (window.location.port === "5173") {
+    return `ws://127.0.0.1:8000${path}`;
+  }
   const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
   return `${proto}//${window.location.host}${path}`;
 }

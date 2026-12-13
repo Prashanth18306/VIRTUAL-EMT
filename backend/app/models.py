@@ -77,6 +77,8 @@ class SimulationRequest(BaseModel):
     outer_gauge_mm: float = Field(0.8, ge=0.4, le=3.0)
     structural_gauge_mm: float = Field(2.0, ge=0.8, le=5.0)
     dt_s: float = Field(1.0, ge=0.2, le=5.0)
+    cg_rtol: float = Field(1e-5, gt=0.0, le=1e-1)
+    cg_maxiter: int = Field(40, ge=5, le=500)
     oven: OvenSpec
     cure_window: CureWindowConfig = CureWindowConfig()
 

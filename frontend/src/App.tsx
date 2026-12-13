@@ -37,6 +37,8 @@ export function App() {
     conveyorSpeedMMin,
     initialBiwTempC,
     dtS,
+    cgRtol,
+    cgMaxIter,
     oven,
     cureWindow,
     setGeometry,
@@ -163,6 +165,8 @@ export function App() {
           outer_gauge_mm: outerGaugeMm,
           structural_gauge_mm: structuralGaugeMm,
           dt_s: dtS,
+          cg_rtol: cgRtol,
+          cg_maxiter: cgMaxIter,
           oven,
           cure_window: cureWindow,
         })
